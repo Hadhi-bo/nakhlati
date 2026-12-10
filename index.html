@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nakhlati – Adopt a Liwa Palm (prototype)</title>
+<style>
+  :root {
+    --sand: #f6efe3;
+    --sand-2: #ecdfc8;
+    --ink: #2b2118;
+    --muted: #6d5d4b;
+    --palm: #2f5d3a;
+    --palm-2: #3f7a4c;
+    --date: #8a4b1f;
+    --line: #dccbb0;
+    --white: #fffdf9;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--sand);
+    line-height: 1.55;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  .banner {
+    background: var(--ink); color: var(--sand);
+    font-size: 13px; text-align: center; padding: 8px 12px;
+  }
+  header { padding: 22px 0 8px; }
+  .brand { display: flex; align-items: baseline; gap: 12px; }
+  .brand h1 { font-size: 28px; margin: 0; letter-spacing: .3px; }
+  .brand .ar { font-size: 26px; color: var(--palm); font-weight: 600; }
+  .hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: center; padding: 28px 0 40px; }
+  .hero h2 { font-size: 38px; line-height: 1.15; margin: 0 0 14px; }
+  .hero p { font-size: 18px; color: var(--muted); margin: 0 0 22px; }
+  .btn {
+    display: inline-block; background: var(--palm); color: #fff; border: 0;
+    padding: 12px 20px; border-radius: 8px; font-size: 16px; cursor: pointer; text-decoration: none;
+  }
+  .btn:hover { background: var(--palm-2); }
+  .btn.ghost { background: transparent; color: var(--palm); border: 1.5px solid var(--palm); }
+  .hero-art { background: var(--sand-2); border-radius: 16px; padding: 20px; }
+  section { padding: 36px 0; border-top: 1px solid var(--line); }
+  section h3 { font-size: 26px; margin: 0 0 6px; }
+  section .lead { color: var(--muted); margin: 0 0 24px; }
+  .steps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+  .step { background: var(--white); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+  .step .when { font-size: 12px; font-weight: 700; color: var(--date); text-transform: uppercase; letter-spacing: .5px; }
+  .step .what { font-size: 14px; margin-top: 6px; }
+  .palms { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .palm-card { background: var(--white); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+  .palm-card .pic { background: var(--sand-2); height: 170px; display: flex; align-items: flex-end; justify-content: center; position: relative; }
+  .tag { position: absolute; top: 10px; left: 10px; background: var(--ink); color: var(--sand); font-size: 11px; padding: 3px 8px; border-radius: 20px; }
+  .palm-card .body { padding: 14px 16px 16px; flex: 1; display: flex; flex-direction: column; }
+  .palm-card h4 { margin: 0 0 4px; font-size: 18px; }
+  .meta { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+  .palm-card .story { font-size: 14px; font-style: italic; color: var(--ink); margin: 0 0 14px; flex: 1; }
+  .palm-card .row { display: flex; justify-content: space-between; align-items: center; }
+  .price { font-weight: 700; color: var(--date); }
+  .adopted { font-size: 12px; color: var(--palm); font-weight: 600; }
+  .gains { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .gain { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+  .gain h4 { margin: 0 0 8px; color: var(--palm); }
+  .gain p { margin: 0; font-size: 15px; }
+  .counter { background: var(--palm); color: #fff; border-radius: 14px; padding: 22px; display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; }
+  .counter .big { font-size: 40px; font-weight: 700; }
+  .bar { height: 12px; background: rgba(255,255,255,.25); border-radius: 6px; overflow: hidden; margin-top: 10px; }
+  .bar > div { height: 100%; background: #f2c66d; width: 0; transition: width .6s; }
+  footer { padding: 30px 0 50px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
+  /* modal */
+  .modal-bg { position: fixed; inset: 0; background: rgba(43,33,24,.55); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 10; }
+  .modal-bg.open { display: flex; }
+  .modal { background: var(--white); border-radius: 14px; max-width: 480px; width: 100%; padding: 22px; max-height: 92vh; overflow: auto; }
+  .modal h4 { margin: 0 0 4px; font-size: 22px; }
+  .modal label { display: block; font-size: 14px; margin: 12px 0 4px; font-weight: 600; }
+  .modal input, .modal select {
+    width: 100%; padding: 10px; border: 1px solid var(--line); border-radius: 8px; font-size: 15px; background: #fff;
+  }
+  .modal .check { display: flex; gap: 8px; align-items: flex-start; font-weight: 400; }
+  .modal .check input { width: auto; margin-top: 4px; }
+  .modal .actions { display: flex; gap: 10px; margin-top: 18px; }
+  .note { font-size: 12px; color: var(--muted); margin-top: 10px; }
+  .done { text-align: center; }
+  .done .tick { font-size: 44px; color: var(--palm); }
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: repeat(2, 1fr); }
+    .palms, .gains { grid-template-columns: 1fr; }
+    .hero h2 { font-size: 30px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="banner">Prototype. Palms, farm and stories shown are examples. No payments are taken.</div>
+
+<div class="wrap">
+  <header>
+    <div class="brand"><h1>Nakhlati</h1><span class="ar">نخلتي</span></div>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h2>Adopt a palm in Liwa.<br>Inherit its story.</h2>
+      <p>Choose a real palm on a Liwa family farm. Hear its story in the voice of the family that grew it, receive its dates through the year, and come back to Liwa for its harvest.</p>
+      <a class="btn" href="#palms">Choose your palm</a>
+      <a class="btn ghost" href="#how">How it works</a>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 400 260" width="100%" role="img">
+        <rect width="400" height="260" fill="#ecdfc8"/>
+        <path d="M0 210 Q100 170 200 200 T400 190 V260 H0Z" fill="#e2cfa9"/>
+        <path d="M0 230 Q120 205 240 228 T400 222 V260 H0Z" fill="#d8c193"/>
+        <g id="palm">
+          <path d="M200 225 C198 180 196 140 203 95" stroke="#7a5a3a" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <g fill="#2f5d3a">
+            <path d="M203 95 C170 80 140 88 112 112 C145 98 175 98 203 100Z"/>
+            <path d="M203 95 C236 80 266 88 294 112 C261 98 231 98 203 100Z"/>
+            <path d="M203 95 C185 62 160 50 130 52 C160 62 182 76 201 99Z"/>
+            <path d="M203 95 C221 62 246 50 276 52 C246 62 224 76 205 99Z"/>
+            <path d="M203 95 C200 65 205 45 220 30 C212 52 208 72 205 97Z"/>
+          </g>
+          <g fill="#8a4b1f">
+            <circle cx="194" cy="108" r="4"/><circle cx="200" cy="112" r="4"/><circle cx="188" cy="113" r="4"/>
+            <circle cx="212" cy="108" r="4"/><circle cx="218" cy="113" r="4"/>
+          </g>
+        </g>
+        <path d="M60 228 C59 205 58 190 62 170" stroke="#7a5a3a" stroke-width="5" fill="none"/>
+        <g fill="#3f7a4c"><path d="M62 170 C45 162 32 168 22 180 C38 172 50 172 62 172Z"/><path d="M62 170 C79 162 92 168 102 180 C86 172 74 172 62 172Z"/><path d="M62 170 C58 155 62 145 72 138 C66 150 64 160 63 171Z"/></g>
+        <path d="M340 226 C339 208 338 196 342 180" stroke="#7a5a3a" stroke-width="5" fill="none"/>
+        <g fill="#3f7a4c"><path d="M342 180 C325 172 312 178 302 190 C318 182 330 182 342 182Z"/><path d="M342 180 C359 172 372 178 382 190 C366 182 354 182 342 182Z"/></g>
+      </svg>
+    </div>
+  </div>
+
+  <section id="how">
+    <h3>A year with your palm</h3>
+    <p class="lead">Your adoption follows the palm's own season, the same yearly rhythm Liwa's families have lived by for generations.</p>
+    <div class="steps">
+      <div class="step"><div class="when">December</div><div class="what">Adopt at the Liwa festival. A plaque with your name goes on the trunk.</div></div>
+      <div class="step"><div class="when">February</div><div class="what">A Ramadan box of the farm's dates.</div></div>
+      <div class="step"><div class="when">Spring</div><div class="what">Updates from the farm: pollination and tying the bunches.</div></div>
+      <div class="step"><div class="when">July</div><div class="what">Harvest day in Liwa, and the Liwa Date Festival final.</div></div>
+      <div class="step"><div class="when">Summer</div><div class="what">Your palm's harvest delivered.</div></div>
+      <div class="step"><div class="when">Next December</div><div class="what">Come back, renew, start a new season.</div></div>
+    </div>
+  </section>
+
+  <section id="farm">
+    <h3>Farm Number One</h3>
+    <p class="lead">We start with one Liwa family farm and aim to have every palm on it adopted. Then the next farm.</p>
+    <div class="counter">
+      <div>
+        <div><span class="big" id="count">0</span> <span id="countOf">of 0 palms adopted</span></div>
+        <div class="bar"><div id="bar"></div></div>
+        <div class="note" style="color:#e9f1ea">Example counter for the prototype. The pilot farm is still to be confirmed.</div>
+      </div>
+      <a class="btn" style="background:#f2c66d;color:#2b2118" href="#palms">Adopt one</a>
+    </div>
+  </section>
+
+  <section id="palms">
+    <h3>Choose a palm</h3>
+    <p class="lead">Each palm comes with its story, recorded with the farming family by young people from Liwa.</p>
+    <div class="palms" id="palmList"></div>
+  </section>
+
+  <section id="gains">
+    <h3>Who in Al Dhafra gains</h3>
+    <p class="lead">Every adoption is split between the people who keep the farm alive.</p>
+    <div class="gains">
+      <div class="gain"><h4>The farming family</h4><p>Income paid upfront in the off-season, and customers who stay with them all year instead of for one week.</p></div>
+      <div class="gain"><h4>Liwa's young people</h4><p>Paid roles as palm guardians: recording family stories, sending updates, hosting visitors and delivering the harvest.</p></div>
+      <div class="gain"><h4>The region</h4><p>Visitors who return outside the festival season, and a share of every adoption going into an Al Dhafra youth fund.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    Nakhlati prototype. Built with help from AI tools (Claude). All palms, farm details, stories and prices on this page are examples for design purposes only.
+  </footer>
+</div>
+
+<div class="modal-bg" id="modalBg" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal" id="modal"></div>
+</div>
+
+<script>
+  // Example palms for the prototype. Replace with the pilot farm's real palms.
+  const palms = [
+    { id: "P-01", name: "Example palm 1", variety: "Khalas", age: "about 30 years",
+      story: "Example story: \"My father planted this row the year the farm got its first well...\" (to be recorded with the family)",
+      price: 450 },
+    { id: "P-02", name: "Example palm 2", variety: "Khenaizi", age: "about 20 years",
+      story: "Example story: how this palm survived the hottest summer the family remembers (to be recorded)",
+      price: 450 },
+    { id: "P-03", name: "Example palm 3", variety: "Fardh", age: "about 15 years",
+      story: "Example story: the first palm the grandchildren helped pollinate (to be recorded)",
+      price: 400 },
+    { id: "P-04", name: "Example palm 4", variety: "Lulu", age: "about 25 years",
+      story: "Example story: the palm the family's dates were judged by at the Liwa Date Festival (to be recorded)",
+      price: 450 },
+    { id: "P-05", name: "Example palm 5", variety: "Khalas", age: "about 40 years",
+      story: "Example story: the oldest palm on the farm and who first tended it (to be recorded)",
+      price: 500 },
+    { id: "P-06", name: "Example palm 6", variety: "Barhi", age: "about 12 years",
+      story: "Example story: a young palm planted after the farm's soil was restored (to be recorded)",
+      price: 350 }
+  ];
+
+  // In-memory state only (prototype).
+  const adopted = new Set();
+  const TOTAL_PALMS_ON_FARM = 250; // example target for Farm Number One
+
+  function palmSVG() {
+    return '<svg viewBox="0 0 120 150" width="120" height="150" aria-hidden="true">' +
+      '<path d="M60 150 C59 120 57 95 62 62" stroke="#7a5a3a" stroke-width="7" fill="none" stroke-linecap="round"/>' +
+      '<g fill="#2f5d3a"><path d="M62 62 C42 52 24 57 8 72 C28 63 45 63 62 65Z"/>' +
+      '<path d="M62 62 C82 52 100 57 116 72 C96 63 79 63 62 65Z"/>' +
+      '<path d="M62 62 C51 40 36 33 18 34 C36 41 50 50 61 65Z"/>' +
+      '<path d="M62 62 C73 40 88 33 106 34 C88 41 74 50 63 65Z"/>' +
+      '<path d="M62 62 C60 42 64 28 74 18 C68 33 65 47 63 64Z"/></g>' +
+      '<g fill="#8a4b1f"><circle cx="56" cy="72" r="3"/><circle cx="61" cy="75" r="3"/><circle cx="67" cy="72" r="3"/></g></svg>';
+  }
+
+  function render() {
+    const list = document.getElementById("palmList");
+    list.innerHTML = palms.map(p => `
+      <div class="palm-card">
+        <div class="pic"><span class="tag">Example</span>${palmSVG()}</div>
+        <div class="body">
+          <h4>${p.name}</h4>
+          <div class="meta">${p.variety} · ${p.age} · ID ${p.id}</div>
+          <p class="story">${p.story}</p>
+          <div class="row">
+            <span class="price">AED ${p.price} / season</span>
+            ${adopted.has(p.id)
+              ? '<span class="adopted">✓ Adopted</span>'
+              : `<button class="btn" data-id="${p.id}">Adopt</button>`}
+          </div>
+        </div>
+      </div>`).join("");
+    list.querySelectorAll("button[data-id]").forEach(b =>
+      b.addEventListener("click", () => openAdopt(b.dataset.id)));
+    updateCounter();
+  }
+
+  function updateCounter() {
+    const n = adopted.size;
+    document.getElementById("count").textContent = n;
+    document.getElementById("countOf").textContent = `of ${TOTAL_PALMS_ON_FARM} palms adopted`;
+    document.getElementById("bar").style.width = (n / TOTAL_PALMS_ON_FARM * 100) + "%";
+  }
+
+  const bg = document.getElementById("modalBg");
+  const modal = document.getElementById("modal");
+
+  function closeModal() { bg.classList.remove("open"); }
+  bg.addEventListener("click", e => { if (e.target === bg) closeModal(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+  function openAdopt(id) {
+    const p = palms.find(x => x.id === id);
+    modal.innerHTML = `
+      <h4 id="mTitle">Adopt ${p.name}</h4>
+      <div class="meta">${p.variety} · ${p.age} · AED ${p.price} / season</div>
+      <form id="adoptForm">
+        <label for="fName">Name for the palm's plaque</label>
+        <input id="fName" required maxlength="40" placeholder="e.g. The Al Mansouri family">
+        <label for="fType">This adoption is</label>
+        <select id="fType">
+          <option>For me / my family</option>
+          <option>A gift</option>
+          <option>For my company</option>
+        </select>
+        <label class="check"><input type="checkbox" id="fVisit" checked> Invite me to the summer harvest day in Liwa</label>
+        <div class="actions">
+          <button class="btn" type="submit">Confirm adoption (demo)</button>
+          <button class="btn ghost" type="button" id="cancelBtn">Cancel</button>
+        </div>
+        <p class="note">Prototype only: nothing is sent or charged, and no personal data is stored.</p>
+      </form>`;
+    bg.classList.add("open");
+    document.getElementById("cancelBtn").onclick = closeModal;
+    document.getElementById("fName").focus();
+    document.getElementById("adoptForm").onsubmit = e => {
+      e.preventDefault();
+      const plaque = document.getElementById("fName").value.trim();
+      const visit = document.getElementById("fVisit").checked;
+      adopted.add(id);
+      render();
+      modal.innerHTML = `
+        <div class="done">
+          <div class="tick">✓</div>
+          <h4 id="mTitle">${p.name} is yours this season</h4>
+          <p>Plaque: <strong>${escapeHTML(plaque)}</strong></p>
+          <p class="meta">Next: the palm's story arrives first, then your Ramadan box.${visit ? " You're on the list for the summer harvest day." : ""}</p>
+          <button class="btn" id="okBtn">Done</button>
+          <p class="note">Demo confirmation. In the pilot, payment goes to the farmer's own account.</p>
+        </div>`;
+      document.getElementById("okBtn").onclick = closeModal;
+    };
+  }
+
+  function escapeHTML(s) {
+    return s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  render();
+</script>
+</body>
+</html>
