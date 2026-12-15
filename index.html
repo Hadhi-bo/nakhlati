@@ -273,6 +273,11 @@
       <form id="adoptForm">
         <label for="fName">Name for the palm's plaque</label>
         <input id="fName" required maxlength="40" placeholder="e.g. The Al Mansouri family">
+        <label for="fPlan">Choose an option</label>
+        <select id="fPlan">
+          <option value="full">Full palm adoption – AED ${p.price} / season</option>
+          <option value="gift">Gift box – AED 150 (a smaller box of this farm's dates + the palm's story)</option>
+        </select>
         <label for="fType">This adoption is</label>
         <select id="fType">
           <option>For me / my family</option>
@@ -284,7 +289,7 @@
           <button class="btn" type="submit">Confirm adoption (demo)</button>
           <button class="btn ghost" type="button" id="cancelBtn">Cancel</button>
         </div>
-        <p class="note">Nothing is charged. Your request is only sent if you choose to send it on the next screen.</p>
+        <p class="note"><strong>How payment works:</strong> nothing is paid here. After you send your request, the Nakhlati team (the students running this pilot) messages you to confirm your palm. Payment then goes directly to the farmer's own account. Your request is only sent if you choose to send it on the next screen.</p>
       </form>`;
     bg.classList.add("open");
     document.getElementById("cancelBtn").onclick = closeModal;
@@ -294,6 +299,8 @@
       const plaque = document.getElementById("fName").value.trim();
       const visit = document.getElementById("fVisit").checked;
       const type = document.getElementById("fType").value;
+      const plan = document.getElementById("fPlan").value === "gift"
+        ? "Gift box – AED 150" : `Full palm adoption – AED ${p.price} / season`;
       adopted.add(id);
       render();
       modal.innerHTML = `
@@ -302,7 +309,7 @@
           <h4 id="mTitle">${p.name} is yours this season</h4>
           <p>Plaque: <strong>${escapeHTML(plaque)}</strong></p>
           <p class="meta">Next: the palm's story arrives first, then your Ramadan box.${visit ? " You're on the list for the summer harvest day." : ""}</p>
-          <p class="meta"><strong>Last step:</strong> send your request to the Nakhlati team so we can reserve this palm for you.</p>
+          <p class="meta"><strong>Last step:</strong> send your request to the Nakhlati team (the students running this pilot) so we can reserve this palm for you. <strong>What happens next:</strong> we reply on WhatsApp within a day to confirm your palm, then tell you how to pay the farmer directly. Nothing is charged before you confirm.</p>
           <button class="btn" id="waBtn">Send my request on WhatsApp</button>
           <button class="btn ghost" id="copyBtn">Copy request</button>
           <button class="btn ghost" id="okBtn">Close</button>
@@ -314,7 +321,7 @@
         `Plaque name: ${plaque}\n` +
         `Type: ${type}\n` +
         `Harvest day invite: ${visit ? "Yes" : "No"}\n` +
-        `Season price shown: AED ${p.price}`;
+        `Option: ${plan}`;
       document.getElementById("waBtn").onclick = () =>
         window.open("https://wa.me/" + TEAM_WHATSAPP + "?text=" + encodeURIComponent(request), "_blank");
       document.getElementById("copyBtn").onclick = async () => {

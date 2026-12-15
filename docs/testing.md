@@ -46,10 +46,13 @@ Fill in one row per tester, straight after the test.
 
 | # | Role | Date | Explained the idea correctly? | Completed adoption + sent request? | Price they'd pay (AED) | What was hard / wrong | What they suggested | What we changed |
 |---|---|---|---|---|---|---|---|---|
-| 1 | | | | | | | | |
-| 2 | | | | | | | | |
-| 3 | | | | | | | | |
+| 1 | Engineer | 15 Dec 2026 | Yes: "a website where you adopt a named palm on a Liwa family farm and get its dates, its story and a harvest day invitation" | Completed adoption; chose not to send the WhatsApp request | 450 | Page doesn't say how or when the AED 450 is paid; last screen asks to message "a team" without saying who; "Example" labels make it hard to judge | Real photos with ID tag, farmer's name, short video, a way to verify the farm, plaque photo after adoption, payment straight to the farmer; replace examples with one real palm | Payment steps now explained (no payment on the page, team confirms on WhatsApp, payment goes to the farmer's account); team identified on the last screen |
+| 2 | University student | 15 Dec 2026 | Yes: "a way to adopt your own date palm in Liwa and receive its dates and its story, like a gift you can give to someone" | Completed adoption; WhatsApp question left unanswered | 150 | Not sure what happens after pressing WhatsApp; didn't know if instalments are possible; price high for a student | Real photos, the friend's name on the plaque, a short family video, reviews from other adopters; a lower-price option such as a smaller box of dates | "What happens next" added to the last screen; new Gift box option at AED 150 |
 
 ## What we learned
 
-(Fill in after the tests: the 2–3 most important findings, and what we will change before 19 December.)
+1. **The idea is understood without explanation.** Both testers described Nakhlati correctly in one sentence.
+2. **Both would adopt it as a gift**, and both picked the family's story as an interest. This supports making the story and gifting central.
+3. **Willingness to pay:** AED 450 (engineer) and AED 150 (student), so we need two price levels. A AED 150 Gift box was added on 15 Dec.
+4. **Trust is the barrier:** both asked for real photos of the actual palm, the farmer and a family video. Our top priority before 19 Dec is one real farm with real palms and recorded stories.
+5. **Payment must be explained upfront.** Fixed on 15 Dec. Neither tester sent the WhatsApp request, so sending a request is not yet proven.
