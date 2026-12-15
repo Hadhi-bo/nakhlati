@@ -31,19 +31,22 @@ Visitors adopt a specific, named palm on a real Liwa farm and pay upfront. Throu
 
 | Path | What it is |
 |---|---|
-| `index.html` | Prototype adoption page (first piece of work). Open it in a browser or via GitHub Pages |
+| `index.html` | **Adoption page (working core):** choose a palm, adopt it, send a real adoption request to the team on WhatsApp. Live: https://hadhi-bo.github.io/nakhlati/ |
 | `docs/plan.md` | Model, pricing assumptions, season calendar, proof metrics, risks |
+| `docs/testing.md` | User test script, questions and record of tests |
 
 ## Status
 
 - [x] Problem defined and checked against local sources
 - [x] Adoption model, season and youth roles designed
 - [x] Clickable prototype of the adoption page (example palms only)
+- [x] Adoption requests can be sent to the team on WhatsApp
+- [ ] User tests with at least 2 real people (see `docs/testing.md`)
 - [ ] Pilot farm and farmer confirmed
 - [ ] Real palms photographed, tagged and their stories recorded
 - [ ] Adoptions or pre-orders from real visitors at the festival (Milestone 3)
 
-**Note:** the palms, farm and story on the prototype page are **examples for design purposes**. No farm has been signed up yet, and the page takes no payments.
+**Note:** the palms, farm and story on the prototype page are **examples for design purposes**. No farm has been signed up yet, and the page takes no payments. Adoption requests are only sent if the visitor chooses to send them.
 
 ## Use of AI tools
 

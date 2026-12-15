@@ -210,6 +210,10 @@
       price: 350 }
   ];
 
+  // Team WhatsApp number in international format, digits only (e.g. "9715XXXXXXXX").
+  // Leave empty and WhatsApp lets the visitor choose who to send the request to.
+  const TEAM_WHATSAPP = "";
+
   // In-memory state only (prototype).
   const adopted = new Set();
   const TOTAL_PALMS_ON_FARM = 250; // example target for Farm Number One
@@ -280,7 +284,7 @@
           <button class="btn" type="submit">Confirm adoption (demo)</button>
           <button class="btn ghost" type="button" id="cancelBtn">Cancel</button>
         </div>
-        <p class="note">Prototype only: nothing is sent or charged, and no personal data is stored.</p>
+        <p class="note">Nothing is charged. Your request is only sent if you choose to send it on the next screen.</p>
       </form>`;
     bg.classList.add("open");
     document.getElementById("cancelBtn").onclick = closeModal;
@@ -289,6 +293,7 @@
       e.preventDefault();
       const plaque = document.getElementById("fName").value.trim();
       const visit = document.getElementById("fVisit").checked;
+      const type = document.getElementById("fType").value;
       adopted.add(id);
       render();
       modal.innerHTML = `
@@ -297,9 +302,25 @@
           <h4 id="mTitle">${p.name} is yours this season</h4>
           <p>Plaque: <strong>${escapeHTML(plaque)}</strong></p>
           <p class="meta">Next: the palm's story arrives first, then your Ramadan box.${visit ? " You're on the list for the summer harvest day." : ""}</p>
-          <button class="btn" id="okBtn">Done</button>
-          <p class="note">Demo confirmation. In the pilot, payment goes to the farmer's own account.</p>
+          <p class="meta"><strong>Last step:</strong> send your request to the Nakhlati team so we can reserve this palm for you.</p>
+          <button class="btn" id="waBtn">Send my request on WhatsApp</button>
+          <button class="btn ghost" id="copyBtn">Copy request</button>
+          <button class="btn ghost" id="okBtn">Close</button>
+          <p class="note" id="copyNote">No payment is taken here. In the pilot, payment goes to the farmer's own account.</p>
         </div>`;
+      const request =
+        `Nakhlati adoption request\n` +
+        `Palm: ${p.name} (${p.id}), ${p.variety}\n` +
+        `Plaque name: ${plaque}\n` +
+        `Type: ${type}\n` +
+        `Harvest day invite: ${visit ? "Yes" : "No"}\n` +
+        `Season price shown: AED ${p.price}`;
+      document.getElementById("waBtn").onclick = () =>
+        window.open("https://wa.me/" + TEAM_WHATSAPP + "?text=" + encodeURIComponent(request), "_blank");
+      document.getElementById("copyBtn").onclick = async () => {
+        try { await navigator.clipboard.writeText(request); document.getElementById("copyNote").textContent = "Request copied. Paste it in a message to the Nakhlati team."; }
+        catch (err) { document.getElementById("copyNote").textContent = "Couldn't copy automatically. Please send us the palm ID and plaque name."; }
+      };
       document.getElementById("okBtn").onclick = closeModal;
     };
   }
