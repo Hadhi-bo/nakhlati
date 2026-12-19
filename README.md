@@ -70,13 +70,17 @@ Full records: [`docs/testing.md`](docs/testing.md)
 
 ## 5. What's new about it (novelty)
 
-- **What already exists:** tree-adoption schemes run abroad, for example olive-tree adoption in Italy, where adopters receive oil from their tree. Online date shops and festival sales exist in the UAE.
+- **What already exists:**
+  - tree-adoption schemes abroad, for example olive-tree adoption in Italy, where adopters receive oil from their tree, and My Tree, where you adopt a tree and receive its produce;
+  - Nakhla (Iraq), a palm-care subscription for people who already own palms;
+  - Dubai's Charity Oasis Park, where people donate a palm to a charity park;
+  - farm memberships with a share of the harvest, online date shops and festival sales in the UAE.
 - **What is new here:**
   - **one specific, named palm on a named Liwa family farm, with the family's story in their own voice.** You're not buying dates, you're joining a family's palm for a season;
   - **the season follows Liwa's own calendar**, ending at the Liwa Date Festival in July, so adopters have a reason to come back outside the winter festival;
   - **local youth are paid as palm guardians and own the story archive**;
   - **"Farm Number One":** adoptions are concentrated on one farm at a time, so the money visibly keeps a real farm going.
-- We found no palm-adoption scheme of this kind in the UAE.
+- **How Nakhlati differs:** it is for visitors and gift buyers (not palm owners), the money goes to a named family farm (not a charity park), and every season ends with a return visit to Liwa.
 
 ## 6. Feasibility and impact
 
@@ -98,7 +102,12 @@ At AED 450, the remainder (about AED 285–345) goes to the farmer and a 5–10%
 - **young people from Liwa:** paid, year-round roles;
 - **the region:** visitors who return in July, and a youth fund.
 
-**Path after the hackathon:** one pilot farm and 20–50 adoptions in the first season, then the next farm.
+**Worked example (not a result):** if 20 palms on one farm are adopted at the draft price of AED 450, about **AED 9,000 reaches that family farm upfront, in the off-season**, before costs and the youth-fund share.
+
+**Path after the hackathon:**
+- **Launch:** one pilot farm with real palms, photos and recorded family stories; a QR plaque linking to each palm's page; payments to the farmer through a licensed payment provider.
+- **Next:** a "My palm" page with updates for each adopter, more farms on one platform, and farm visits around harvest day.
+- **Who pays to keep it running:** yearly adoption fees renewed each December, gift boxes and company orders, and a small fee per adoption to cover running costs.
 
 ## 7. Honest status
 
