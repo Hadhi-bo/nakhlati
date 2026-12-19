@@ -4,6 +4,7 @@
 
 Visitors to Liwa adopt a specific, named palm on a Liwa family farm and pay upfront. Through the year they receive its dates, hear its story in the voice of the family that grew it, and are invited back for the harvest. The farmer gets off-season income and direct customers, and local young people are paid to record the stories, host visits and deliver the harvest.
 
+- **For the judges (what works, what is real, how to run it):** [`JUDGES.md`](JUDGES.md)
 - **Try it (live):** https://hadhi-bo.github.io/nakhlati/
 - **Demo video:** [`media/nakhlati-demo.mp4`](media/nakhlati-demo.mp4)
 - **User tests:** [`docs/testing.md`](docs/testing.md)
