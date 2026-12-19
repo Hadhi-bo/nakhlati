@@ -12,12 +12,12 @@ Everything you need to check our working MVP, in one place.
 
 | Part | Status | Where to see it |
 |---|---|---|
-| **Adoption page** | **Live and working.** You can choose a palm, name its plaque, pick full adoption or the AED 150 gift box, and send a real adoption request on WhatsApp. | [`index.html`](index.html), live link above |
-| **WhatsApp adoption request** | **Real.** The message really opens in WhatsApp, ready to send. | `openAdopt()` in `index.html` |
+| **Adoption page** | **Live and working.** You can choose a palm, name its plaque, pick full adoption or the AED 150 gift box, and send a real adoption request on WhatsApp. | [`palms.html`](palms.html) and [`nakhlati.js`](nakhlati.js), live link above |
+| **WhatsApp adoption request** | **Real.** The message really opens in WhatsApp, ready to send. | `openAdopt()` in `nakhlati.js` |
 | **User tests** | **Real.** 2 testers (an engineer and a university student), recorded by role. | [`docs/testing.md`](docs/testing.md) |
 | **The 6 palms, their stories and photos** | **Examples.** Every card is labelled "Example". Real palms and stories will be recorded with the pilot farm family, with their permission. | – |
 | **Pilot farm ("Farm Number One")** | **Not confirmed yet.** We are contacting Liwa farms now. | – |
-| **"Farm Number One" counter** | **Demo only.** It counts adoptions made in your browser session and resets when you reload. The target of 250 palms is an example. | `updateCounter()` |
+| **"Farm Number One" counter** | **Demo only.** It counts adoptions made in your browser session and resets when you reload. The target of 250 palms is an example. | `updateCounter()` in `nakhlati.js` |
 | **Payments** | **None.** The page takes no payment. In the pilot, the adopter pays the farmer's own account directly; the team never holds money. | – |
 | **Prices** (AED 350–500, gift box AED 150) | **Draft**, based on what testers said they'd pay (AED 450 and AED 150). To be agreed with the farmer. | [`docs/testing.md`](docs/testing.md) |
 
@@ -44,7 +44,7 @@ flowchart LR
 
 ### How the data is structured
 
-**One palm** (the `palms` array in `index.html`; in the pilot this becomes one record per real palm, filled in by the palm guardians):
+**One palm** (the `palms` array in `nakhlati.js`; in the pilot this becomes one record per real palm, filled in by the palm guardians):
 
 | Field | Example | Meaning |
 |---|---|---|
@@ -68,7 +68,7 @@ It's plain text on purpose: the team can read it on any phone, and no personal d
 
 ## 4. Technical notes
 
-- `index.html` is a single file: HTML, CSS and plain JavaScript. No framework, no server, no build step and no database. It runs on GitHub Pages or straight from the file.
+- The site is plain HTML, CSS and JavaScript: 7 pages (`index.html`, `palms.html`, `year.html`, `what-you-get.html`, `trust.html`, `impact.html`, `status.html`) sharing one stylesheet (`site.css`) and one script (`nakhlati.js`). No framework, no server, no build step and no database. It runs on GitHub Pages or straight from the files.
 - `render()` draws the palm cards from the `palms` array, so swapping in real palms only means editing that array.
 - `openAdopt(id)` opens the adoption form, builds the request text and opens `https://wa.me/<number>?text=<request>`. `TEAM_WHATSAPP` is empty in the public repo, so WhatsApp asks who to send it to; in the pilot it holds the team's number. A **Copy request** button is there for people without WhatsApp.
 - User input (the plaque name) is escaped with `escapeHTML()` before it's shown.

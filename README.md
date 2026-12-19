@@ -1,5 +1,7 @@
 # Nakhlati (نخلتي, "my palm") – Adopt a Liwa Palm
 
+> **Final submission (Team Al-Waha):** see [SUBMISSION.md](SUBMISSION.md) for the demo video, pitch deck, what already exists and AI tools used.
+
 **Community project – Al Dhafra, UAE**
 
 Visitors to Liwa adopt a specific, named palm on a Liwa family farm and pay upfront. Through the year they receive its dates, hear its story in the voice of the family that grew it, and are invited back for the harvest. The farmer gets off-season income and direct customers, and local young people are paid to record the stories, host visits and deliver the harvest.
@@ -118,7 +120,9 @@ At AED 450, the remainder (about AED 285–345) goes to the farmer and a 5–10%
 
 | Path | What it is |
 |---|---|
-| `index.html` | The adoption page (working MVP) |
+| `index.html` and the other `.html` pages | The website (working MVP): home, palms, year, what you get, trust, impact, status |
+| `nakhlati.js` | Palms, adoption form and WhatsApp request |
+| `site.css`, `fonts/` | Shared design and fonts |
 | `media/nakhlati-demo.mp4` | Demo video of the page |
 | `docs/testing.md` | Test script, questions and the record of every test |
 | `docs/plan.md` | Model, season, youth roles, proof metrics, risks |
@@ -132,4 +136,4 @@ At AED 450, the remainder (about AED 285–345) goes to the farmer and a 5–10%
 
 ## Use of AI tools
 
-We used Claude (Anthropic) to help with research, writing and code. All farmer contact, user testing and field work is done by the team.
+We used Claude (Anthropic) to help with research, writing and code, and an AI voice (Kokoro) for the demo video. See [AI_TOOLS.md](AI_TOOLS.md). All farmer contact, user testing and field work is done by the team.
