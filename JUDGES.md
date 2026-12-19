@@ -3,7 +3,7 @@
 Everything you need to check our working MVP, in one place.
 
 **Try it now:** https://hadhi-bo.github.io/nakhlati/ (works on a phone, no login, no install)
-**Demo video (about 70 s):** [`media/nakhlati-demo.mp4`](media/nakhlati-demo.mp4)
+**Demo video (about 1 min 40 s):** [`media/nakhlati-demo.mp4`](media/nakhlati-demo.mp4)
 **Full project write-up:** [`README.md`](README.md) · **User tests:** [`docs/testing.md`](docs/testing.md) · **Plan:** [`docs/plan.md`](docs/plan.md)
 
 ---
@@ -100,6 +100,6 @@ The repo was built over several commits from Milestone 2 onwards: the page and p
 
 ## 7. Screenshots
 
-| Season and palms | Farm Number One counter | Trust and who gains |
+| Home | Adopting a palm | Trust and payment |
 |---|---|---|
-| ![Season and palms](media/screen-season-and-palms.jpg) | ![Counter](media/screen-farm-counter.jpg) | ![Trust](media/screen-trust-and-gains.jpg) |
+| ![Home](media/screen-home.jpg) | ![Adopt](media/screen-adopt.jpg) | ![Trust](media/screen-trust.jpg) |
